@@ -49,6 +49,9 @@ M.plugins = {
     { "<leader>fy", function() Snacks.picker.registers() end, desc = "Find Registers" },
     { "<leader>fp", function() Snacks.picker.projects() end, desc = "Projects" },
     { "<leader><space>", function() Snacks.picker.smart() end, desc = "Smart Find Files" },
+    -- vcs
+    { "<leader>gst", function() Snacks.picker.git_status() end, desc = "Git Status" },
+    { "<leader>sst", function() require("pickers.svn_status").open() end, desc = "SVN Status" },
     -- lsp
     { "gO", function() Snacks.picker.lsp_symbols() end, desc = "Document Symbols" },
     { "gd", function() Snacks.picker.lsp_definitions() end, desc = "Goto Definition" },

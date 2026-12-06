@@ -16,6 +16,7 @@ return {
     picker = {
       enabled = true,
       sources = {
+        svn_status = require("pickers.svn_status").source,
         projects = {
           dev = { "~/workspace" },
           recent = true,
