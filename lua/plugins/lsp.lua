@@ -240,7 +240,6 @@ return {
     "stevearc/conform.nvim",
     event = { "BufWritePre" },
     cmd = "ConformInfo",
-    keys = require("config.keymaps").plugins["conform.nvim"],
     opts = {
       formatters_by_ft = {
         cs = { lsp_format = "prefer" },
@@ -252,5 +251,6 @@ return {
         ["_"] = { "trim_whitespace" },
       },
     },
+    keys = require("config.keymaps").plugins["conform.nvim"],
   },
 }

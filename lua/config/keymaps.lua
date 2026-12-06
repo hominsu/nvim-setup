@@ -85,6 +85,10 @@ M.plugins = {
     ["<Tab>"] = { "snippet_forward", "fallback" },
     ["<S-Tab>"] = { "snippet_backward", "fallback" },
   },
+  ["vim-signify"] = {
+    { "<leader>gd", "<cmd>SignifyDiff<cr>", desc = "Diff Current File" },
+    { "<leader>gp", "<cmd>SignifyHunkDiff<cr>", desc = "Preview Current Hunk" },
+  },
   ["conform.nvim"] = {
     { "<leader>cf", function() require("conform").format { async = true } end, mode = { "n", "x" }, desc = "Format Code" },
   },
