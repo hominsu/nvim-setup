@@ -1,5 +1,20 @@
 local M = {}
 
+local function textobject(lhs, capture, desc)
+  return {
+    lhs,
+    function()
+      require("nvim-treesitter-textobjects.select").select_textobject(capture, "textobjects")
+      -- No match leaves the operator pending; cancel it before it can clear a register.
+      if vim.api.nvim_get_mode().mode:sub(1, 2) == "no" then
+        vim.api.nvim_feedkeys("\27", "nxi", false)
+      end
+    end,
+    mode = { "x", "o" },
+    desc = desc,
+  }
+end
+
 M.defaults = {
   n = {
     ["："] = { ":", { desc = "Fullwidth colon -> command-line mode" } },
@@ -93,6 +108,14 @@ M.plugins = {
   ["vim-signify"] = {
     { "<leader>gd", "<cmd>SignifyDiff<cr>", desc = "Diff Current File" },
     { "<leader>gp", "<cmd>SignifyHunkDiff<cr>", desc = "Preview Current Hunk" },
+  },
+  ["nvim-treesitter-textobjects"] = {
+    textobject("af", "@function.outer", "Around Function"),
+    textobject("if", "@function.inner", "Inside Function"),
+    textobject("ac", "@class.outer", "Around Class"),
+    textobject("ic", "@class.inner", "Inside Class"),
+    textobject("aa", "@parameter.outer", "Around Argument"),
+    textobject("ia", "@parameter.inner", "Inside Argument"),
   },
   ["conform.nvim"] = {
     { "<leader>cf", function() require("conform").format { async = true } end, mode = { "n", "x" }, desc = "Format Code" },
