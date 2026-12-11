@@ -6,7 +6,7 @@ return {
     config = function()
       vim.treesitter.language.register("bash", "sh")
 
-      local languages = { "c", "cpp", "go", "lua", "vim", "vimdoc", "query", "bash", "cmake", "markdown", "markdown_inline", "regex" }
+      local languages = { "c", "cpp", "c_sharp", "go", "lua", "vim", "vimdoc", "query", "bash", "cmake", "markdown", "markdown_inline", "regex" }
       local filetypes = vim.iter(vim.tbl_map(vim.treesitter.language.get_filetypes, languages)):flatten():totable()
 
       local function enable(buf)
@@ -28,6 +28,12 @@ return {
         end
       end))
     end,
+  },
+  {
+    "nvim-treesitter/nvim-treesitter-textobjects",
+    branch = "main",
+    opts = {},
+    keys = require("config.keymaps").plugins["nvim-treesitter-textobjects"],
   },
   {
     "nvim-treesitter/nvim-treesitter-context",
