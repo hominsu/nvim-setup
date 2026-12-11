@@ -117,6 +117,11 @@ M.plugins = {
     textobject("aa", "@parameter.outer", "Around Argument"),
     textobject("ia", "@parameter.inner", "Inside Argument"),
   },
+  ["nvim-spider"] = {
+    { "w", "<cmd>lua require('spider').motion('w')<cr>", mode = "n", desc = "Next Subword" },
+    { "e", "<cmd>lua require('spider').motion('e')<cr>", mode = "n", desc = "End of Subword" },
+    { "b", "<cmd>lua require('spider').motion('b')<cr>", mode = "n", desc = "Previous Subword" },
+  },
   ["conform.nvim"] = {
     { "<leader>cf", function() require("conform").format { async = true } end, mode = { "n", "x" }, desc = "Format Code" },
   },
