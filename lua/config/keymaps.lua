@@ -46,7 +46,6 @@ M.plugins = {
     { "<leader>fs", function() Snacks.picker.grep() end, desc = "Grep Text" },
     { "<leader>fr", function() Snacks.picker.recent() end, desc = "Recent Files" },
     { "<leader>fb", function() Snacks.picker.buffers() end, desc = "Find Buffers" },
-    { "<leader>fy", function() Snacks.picker.registers() end, desc = "Find Registers" },
     { "<leader>fp", function() Snacks.picker.projects() end, desc = "Projects" },
     { "<leader><space>", function() Snacks.picker.smart() end, desc = "Smart Find Files" },
     -- vcs
@@ -70,6 +69,9 @@ M.plugins = {
     { "<leader>th", function() Snacks.terminal(nil, { count = 4, win = { position = "left" } }) end, desc = "Toggle Terminal (Left)" },
     { "<leader>tl", function() Snacks.terminal(nil, { count = 5, win = { position = "right" } }) end, desc = "Toggle Terminal (Right)" },
     { "<leader>z", function() Snacks.zen() end, desc = "Toggle Zen Mode" },
+  },
+  ["yanky.nvim"] = {
+    { "<leader>fy", function() Snacks.picker.yanky() end, desc = "Yank History" },
   },
   ["oil.nvim"] = {
     { "-", "<cmd>Oil<cr>", desc = "Open Parent Directory (Oil)" },
