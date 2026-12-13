@@ -20,10 +20,10 @@ M.defaults = {
     ["："] = { ":", { desc = "Fullwidth colon -> command-line mode" } },
     ["？"] = { "?", { desc = "Fullwidth question mark -> backward search" } },
 
-    ["<C-H>"] = { "<C-W>h", { desc = "Focus left window" } },
-    ["<C-J>"] = { "<C-W>j", { desc = "Focus lower window" } },
-    ["<C-K>"] = { "<C-W>k", { desc = "Focus upper window" } },
-    ["<C-L>"] = { "<C-W>l", { desc = "Focus right window" } },
+    ["<leader>wh"] = { "<C-W>h", { desc = "Focus left window" } },
+    ["<leader>wj"] = { "<C-W>j", { desc = "Focus lower window" } },
+    ["<leader>wk"] = { "<C-W>k", { desc = "Focus upper window" } },
+    ["<leader>wl"] = { "<C-W>l", { desc = "Focus right window" } },
 
     ["<leader>sv"] = { "<C-w>v", { desc = "Split window vertically" } },
     ["<leader>sh"] = { "<C-w>s", { desc = "Split window horizontally" } },
